@@ -1,54 +1,170 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kapsabet WiFi Payment</title>
+<title>Kapsabet WiFi</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #101827;
   color: white;
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 15px;
 }
+
 .container {
-  max-width: 400px;
+  max-width: 420px;
   margin: auto;
   background: #1d293b;
   padding: 25px;
-  border-radius: 15px;
+  border-radius: 18px;
 }
-h1 { color: #00e5ff; }
-button {
-  background: #00e5ff;
-  border: none;
-  padding: 14px;
+
+h1 {
+  color: #00e5ff;
+}
+
+.subtitle {
+  color: #bdc9d8;
+}
+
+.package {
+  display: block;
   width: 100%;
-  border-radius: 8px;
+  padding: 17px;
+  margin: 12px 0;
+  border: 2px solid #42516a;
+  border-radius: 10px;
+  background: #26364d;
+  color: white;
   font-size: 17px;
-  font-weight: bold;
+  cursor: pointer;
 }
+
+.package.selected {
+  border-color: #00e5ff;
+  background: #16485a;
+}
+
 input {
-  width: 90%;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 7px;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border-radius: 8px;
   border: none;
+  font-size: 16px;
+}
+
+button.continue {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #00e5ff;
+  color: #101827;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.note {
+  color: #aab7c8;
+  font-size: 13px;
+  margin-top: 20px;
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<h1>Kapsabet WiFi</h1>
-<p>Welcome! Stay connected with fast and reliable internet.</p>
+
+<h1>KAPSABET WiFi</h1>
+
+<p class="subtitle">
+Fast, reliable and affordable internet.
+</p>
+
 <h3>Choose Your Package</h3>
-<p>Contact us for available WiFi packages and prices.</p>
-<input type="tel" placeholder="Enter your M-Pesa phone number">
-<button onclick="alert('Please contact the attendant to complete payment.')">
+
+<button class="package" onclick="selectPackage(10, this)">
+KSh 10 — 1 Hour
+</button>
+
+<button class="package" onclick="selectPackage(20, this)">
+KSh 20 — 3 Hours
+</button>
+
+<button class="package" onclick="selectPackage(50, this)">
+KSh 50 — 24 Hours
+</button>
+
+<p id="selected">Select a package to continue.</p>
+
+<input
+type="tel"
+id="phone"
+placeholder="Enter M-Pesa phone number"
+>
+
+<button class="continue" onclick="continuePayment()">
 Continue
 </button>
-<p>Thank you for choosing Kapsabet WiFi.</p>
+
+<p class="note">
+M-Pesa Buy Goods Till: 7180960
+</p>
+
+<p class="note">
+Payment instructions will be provided before connection.
+</p>
+
 </div>
+
+<script>
+let selectedAmount = 0;
+
+function selectPackage(amount, button) {
+  selectedAmount = amount;
+
+  document.querySelectorAll(".package").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  document.getElementById("selected").textContent =
+    "Selected package: KSh " + amount;
+}
+
+function continuePayment() {
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!selectedAmount) {
+    alert("Please select a WiFi package.");
+    return;
+  }
+
+  if (!/^(\+254|254|0)7\d{8}$/.test(phone)) {
+    alert("Please enter a valid Kenyan mobile number.");
+    return;
+  }
+
+  alert(
+    "Package: KSh " + selectedAmount +
+    "\nPhone: " + phone +
+    "\nPay to Buy Goods Till: 7180960" +
+    "\nAutomatic payment is not yet connected."
+  );
+}
+</script>
+
 </body>
 </html>
